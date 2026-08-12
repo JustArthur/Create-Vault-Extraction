@@ -1,0 +1,21 @@
+{
+  "block.create_vault_extraction.automatable_vault": "Coffre-fort",
+
+  "config.create_vault_extraction.title": "Create: Vault Extraction",
+  "config.create_vault_extraction.category.vault": "Coffre-fort",
+  "config.create_vault_extraction.category.worldgen": "Génération du monde",
+  "config.create_vault_extraction.category.trial_spawner": "Générateur des épreuves",
+
+  "config.create_vault_extraction.cooldown_normal": "Temps de recharge - Coffre-fort normal (ticks)",
+  "config.create_vault_extraction.cooldown_normal.tooltip": "Temps de recharge, en ticks, avant qu'un coffre-fort automatisable normal (non funeste) puisse être déverrouillé à nouveau.\nCette modification n'affecte pas un temps de recharge déjà en cours - seuls les coffres-forts déverrouillés après le changement utilisent la nouvelle valeur.",
+  "config.create_vault_extraction.cooldown_ominous": "Temps de recharge - Coffre-fort funeste (ticks)",
+  "config.create_vault_extraction.cooldown_ominous.tooltip": "Temps de recharge, en ticks, avant qu'un coffre-fort automatisable funeste puisse être déverrouillé à nouveau.\nCette modification n'affecte pas un temps de recharge déjà en cours - seuls les coffres-forts déverrouillés après le changement utilisent la nouvelle valeur.",
+
+  "config.create_vault_extraction.replace_vaults_in_worldgen": "Remplacer les coffres-forts dans la génération du monde",
+  "config.create_vault_extraction.replace_vaults_in_worldgen.tooltip": "Détermine si les coffres-forts vanilla générés dans les chambres des épreuves sont automatiquement remplacés par des coffres-forts automatisables.",
+  "config.create_vault_extraction.replace_ominous_vaults": "Remplacer les coffres-forts funestes dans la génération du monde",
+  "config.create_vault_extraction.replace_ominous_vaults.tooltip": "Détermine si les coffres-forts funestes sont inclus dans le remplacement automatique lors de la génération du monde\n(nécessite l'option Remplacer les coffres-forts dans la génération du monde).",
+
+  "config.create_vault_extraction.trial_spawner_break_speed_multiplier": "Multiplicateur de vitesse de minage",
+  "config.create_vault_extraction.trial_spawner_break_speed_multiplier.tooltip": "Multiplicateur appliqué à la vitesse de minage de minecraft:trial_spawner.\nN'affecte pas ce qu'il drop - il ne drop jamais rien, avec ou sans Toucher de soie.\n1.0 restaure le temps de minage vanilla."
+}

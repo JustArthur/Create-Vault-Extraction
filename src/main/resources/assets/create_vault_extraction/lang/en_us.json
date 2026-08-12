@@ -1,0 +1,21 @@
+{
+  "block.create_vault_extraction.automatable_vault": "Vault",
+
+  "config.create_vault_extraction.title": "Create: Vault Extraction",
+  "config.create_vault_extraction.category.vault": "Vault",
+  "config.create_vault_extraction.category.worldgen": "Worldgen",
+  "config.create_vault_extraction.category.trial_spawner": "Trial Spawner",
+
+  "config.create_vault_extraction.cooldown_normal": "Cooldown - Normal Vault (ticks)",
+  "config.create_vault_extraction.cooldown_normal.tooltip": "Cooldown, in ticks, before a normal (non-ominous) automatable vault can be unlocked again.\nChanging this does not affect a cooldown already in progress - only vaults unlocked after the change use the new value.",
+  "config.create_vault_extraction.cooldown_ominous": "Cooldown - Ominous Vault (ticks)",
+  "config.create_vault_extraction.cooldown_ominous.tooltip": "Cooldown, in ticks, before an ominous automatable vault can be unlocked again.\nChanging this does not affect a cooldown already in progress - only vaults unlocked after the change use the new value.",
+
+  "config.create_vault_extraction.replace_vaults_in_worldgen": "Replace Vaults In Worldgen",
+  "config.create_vault_extraction.replace_vaults_in_worldgen.tooltip": "Whether vanilla vaults generated in Trial Chambers are automatically replaced with automatable vaults.",
+  "config.create_vault_extraction.replace_ominous_vaults": "Replace Ominous Vaults In Worldgen",
+  "config.create_vault_extraction.replace_ominous_vaults.tooltip": "Whether ominous vaults are included in the automatic worldgen replacement\n(requires Replace Vaults In Worldgen).",
+
+  "config.create_vault_extraction.trial_spawner_break_speed_multiplier": "Break Speed Multiplier",
+  "config.create_vault_extraction.trial_spawner_break_speed_multiplier.tooltip": "Multiplier applied to how fast minecraft:trial_spawner can be mined.\nDoes not affect what it drops - it never drops anything, with or without Silk Touch.\n1.0 restores vanilla mining time."
+}
