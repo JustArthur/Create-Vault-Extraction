@@ -1,0 +1,79 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "create_enchantment_industry"
+      }
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_vault_extraction:key_base"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "minecraft:trial_key"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:key_base"
+        },
+        {
+          "item": "create_vault_extraction:trial_key_head"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_vault_extraction:inactive_trial_key"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:inactive_trial_key"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_vault_extraction:inactive_trial_key"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:inactive_trial_key"
+        },
+        {
+          "type": "neoforge:components",
+          "amount": 250,
+          "components": {
+            "create:potion_fluid_bottle_type": "regular",
+            "minecraft:potion_contents": {
+              "potion": "minecraft:luck"
+            }
+          },
+          "fluids": "create:potion"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:trial_key"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_vault_extraction:inactive_trial_key"
+  }
+}

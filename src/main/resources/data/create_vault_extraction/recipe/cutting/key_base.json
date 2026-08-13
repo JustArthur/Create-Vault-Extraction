@@ -1,0 +1,18 @@
+{
+  "type": "create:cutting",
+  "ingredients": [
+    {
+      "item": "create:copper_sheet"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "id": "create_vault_extraction:key_base"
+    },
+    {
+      "chance": 0.25,
+      "id": "create_vault_extraction:key_base"
+    }
+  ]
+}

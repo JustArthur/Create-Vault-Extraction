@@ -1,6 +1,11 @@
 {
   "block.create_vault_extraction.automatable_vault": "Vault",
 
+  "item.create_vault_extraction.key_base": "Key Base",
+  "item.create_vault_extraction.trial_key_head": "Trial Key Head",
+  "item.create_vault_extraction.inactive_trial_key": "Incomplete Trial Key",
+  "item.create_vault_extraction.inactive_ominous_trial_key": "Incomplete Ominous Trial Key",
+
   "config.create_vault_extraction.title": "Create: Vault Extraction",
   "config.create_vault_extraction.category.vault": "Vault",
   "config.create_vault_extraction.category.worldgen": "Worldgen",

@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
-#issueTrackerURL="https://change.me.to.your.issue.tracker.example.invalid/"
+issueTrackerURL="https://github.com/JustArthur/Create-Vault-Extraction/issues"
 
 [[mods]]
 modId = "${mod_id}"
@@ -22,7 +22,7 @@ description = '''${mod_description}'''
 
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
-type = "required" #mandatory
+type = "required"
 # reason="..."
 versionRange = "${neo_version_range}"
 ordering = "NONE"

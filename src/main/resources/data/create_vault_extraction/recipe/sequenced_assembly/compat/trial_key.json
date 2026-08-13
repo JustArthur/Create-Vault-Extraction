@@ -1,0 +1,70 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "create_vault_extraction:key_base"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "minecraft:trial_key"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:key_base"
+        },
+        {
+          "item": "create_vault_extraction:trial_key_head"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_vault_extraction:inactive_trial_key"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:inactive_trial_key"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_vault_extraction:inactive_trial_key"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:inactive_trial_key"
+        },
+        {
+          "type": "fluid_stack",
+          "amount": 250,
+          "fluid": "create_enchantment_industry:experience"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:trial_key"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_vault_extraction:inactive_trial_key"
+  }
+}

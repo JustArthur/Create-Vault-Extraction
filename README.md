@@ -33,6 +33,23 @@ Fine-tune your farm through the config :
 - Enable/disable automatic Vault replacement in world generation, with an Ominous-specific toggle.
 - Adjustable Trial Spawner mining speed.
 
+## 🎲 _Vault Loot_
+
+Vault rewards (normal and Ominous) are enriched with Create items alongside the vanilla loot, on top of the standard Minecraft loot tables at:
+
+```
+data/minecraft/loot_table/chests/trial_chambers/reward.json
+data/minecraft/loot_table/chests/trial_chambers/reward_ominous.json
+data/minecraft/loot_table/chests/trial_chambers/reward_common.json
+data/minecraft/loot_table/chests/trial_chambers/reward_rare.json
+data/minecraft/loot_table/chests/trial_chambers/reward_unique.json
+data/minecraft/loot_table/chests/trial_chambers/reward_ominous_common.json
+data/minecraft/loot_table/chests/trial_chambers/reward_ominous_rare.json
+data/minecraft/loot_table/chests/trial_chambers/reward_ominous_unique.json
+```
+
+Want to customize the loot yourself? Drop a datapack in your world that overrides these same paths — no extra setup needed on our end, it's standard Minecraft datapack behavior.
+
 ## ✅ _Result_
 
 A Trial Chamber that used to be a one-time reward room becomes a **renewable, fully automatable loot source**, built for tech-based survival worlds and modpacks that want Create's logistics to reach every corner of the game, Trial Chambers included.

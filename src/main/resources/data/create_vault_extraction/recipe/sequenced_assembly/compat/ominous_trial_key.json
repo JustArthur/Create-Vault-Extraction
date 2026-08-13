@@ -1,0 +1,88 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_enchantment_industry"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "minecraft:trial_key"
+  },
+  "loops": 2,
+  "results": [
+    {
+      "id": "minecraft:ominous_trial_key"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "minecraft:trial_key"
+        },
+        {
+          "type": "neoforge:single",
+          "amount": 500,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_vault_extraction:inactive_ominous_trial_key"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:inactive_ominous_trial_key"
+        },
+        {
+          "item": "create_vault_extraction:trial_key_head"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_vault_extraction:inactive_ominous_trial_key"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:inactive_ominous_trial_key"
+        }
+      ],
+      "results": [
+        {
+          "id": "create_vault_extraction:inactive_ominous_trial_key"
+        }
+      ]
+    },
+    {
+      "type": "create:filling",
+      "ingredients": [
+        {
+          "item": "create_vault_extraction:inactive_ominous_trial_key"
+        },
+        {
+          "type": "fluid_stack",
+          "amount": 250,
+          "fluid": "create_enchantment_industry:experience"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:ominous_trial_key"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "create_vault_extraction:inactive_ominous_trial_key"
+  }
+}

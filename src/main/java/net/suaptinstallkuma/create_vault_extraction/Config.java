@@ -22,7 +22,7 @@ public class Config {
             .defineInRange("cooldownTicksOminous", 12000, 0, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.DoubleValue TRIAL_SPAWNER_BREAK_SPEED_MULTIPLIER = BUILDER
-            .comment("Multiplier applied to how fast minecraft:trial_spawner can be mined (does not change what it drops — it "
+            .comment("Multiplier applied to how fast minecraft:trial_spawner can be mined (does not change what it drops - it "
                     + "never drops anything vanilla, with or without Silk Touch, and that is untouched by this setting). "
                     + "Vanilla trial spawners have a hardness of 50, making them extremely slow to mine; a multiplier of 25 "
                     + "brings that down to roughly hardness-2 territory, a bit tougher than stone but breakable in a few "
