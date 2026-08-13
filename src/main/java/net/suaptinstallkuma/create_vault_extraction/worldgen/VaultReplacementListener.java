@@ -29,23 +29,6 @@ import org.slf4j.Logger;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-/**
- * Replaces vanilla {@code minecraft:vault} blocks generated inside Trial Chamber
- * structures with {@link AutomatableVaultBlock}, preserving facing and the
- * ominous/normal distinction (which determines the loot table and required key).
- * <p>
- * Idempotence: each chunk is scanned at most once, tracked via a persistent
- * {@link ModAttachments#VAULT_SCAN_COMPLETE} attachment. A vanilla vault is only ever
- * replaced while it is still {@code minecraft:vault}, so even a hypothetical repeat
- * scan can never re-trigger a replacement or touch a block the player placed later.
- * <p>
- * Scanning happens inside {@code ChunkEvent.Load}, which fires mid chunk-finalization —
- * other block entities in the same chunk (e.g. {@code TrialSpawnerBlockEntity}) are still
- * ticking/reconciling and read block state at this point. Calling {@code Level.setBlock}
- * directly from that handler corrupts the chunk finalization pipeline. Replacements are
- * therefore only queued during the scan and actually applied on the following global
- * server tick ({@link ServerTickEvent.Post}), once the chunk has fully settled.
- */
 @EventBusSubscriber(modid = Create_vault_extraction.MODID)
 public class VaultReplacementListener {
 
@@ -94,13 +77,6 @@ public class VaultReplacementListener {
         chunk.setData(ModAttachments.VAULT_SCAN_COMPLETE, true);
     }
 
-    /**
-     * A structure's {@link StructureStart} is only stored via {@link ChunkAccess#getAllStarts()} on the
-     * single chunk where the structure originates. Every other chunk the structure spans only carries a
-     * reference (packed chunk pos) to that origin chunk via {@link ChunkAccess#getAllReferences()}, so we
-     * must resolve the origin chunk to actually find the start for structures larger than one chunk (Trial
-     * Chambers commonly span many chunks).
-     */
     private static StructureStart findStructureStart(ServerLevel level, ChunkAccess chunk, Structure structure) {
         StructureStart start = chunk.getAllStarts().get(structure);
         if (start != null) {
@@ -128,11 +104,6 @@ public class VaultReplacementListener {
         return null;
     }
 
-    /**
-     * Only detects and queues vault positions found within this chunk — must NOT call
-     * {@code Level.setBlock} here, since this runs from inside {@code ChunkEvent.Load}
-     * while the chunk is still finalizing (see class javadoc).
-     */
     private static void collectVaultsInChunk(ServerLevel level, ChunkPos chunkPos, BoundingBox structureBounds) {
         int minX = Math.max(structureBounds.minX(), chunkPos.getMinBlockX());
         int maxX = Math.min(structureBounds.maxX(), chunkPos.getMaxBlockX());

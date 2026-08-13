@@ -25,15 +25,8 @@ public class ClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        // Vanilla registers the vault as cutout (transparent cage faces); without this the
-        // block falls back to RenderType.solid() and those faces render as opaque black.
         event.enqueueWork(() -> ItemBlockRenderTypes.setRenderLayer(ModBlocks.AUTOMATABLE_VAULT.get(), RenderType.cutout()));
 
-        // Cloth Config is an optional runtime dependency (compileOnly, not bundled): the mod must load
-        // fine without it, just without a mod-list config screen entry (the .toml is still editable by
-        // hand). Only reference ClothConfigScreenFactory — which imports Cloth Config classes — once
-        // we've confirmed at runtime that the mod is actually present, so the JVM never attempts to
-        // classload anything Cloth-related when it isn't installed.
         if (ModList.get().isLoaded(CLOTH_CONFIG_MODID)) {
             event.enqueueWork(() -> ModList.get().getModContainerById(Create_vault_extraction.MODID)
                     .ifPresent(container -> container.registerExtensionPoint(

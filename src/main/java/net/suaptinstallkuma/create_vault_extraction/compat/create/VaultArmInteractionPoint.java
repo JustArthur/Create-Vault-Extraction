@@ -11,16 +11,6 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.suaptinstallkuma.create_vault_extraction.block.AutomatableVaultBlockEntity;
 
-/**
- * Deposit-only Arm interaction point for {@link net.suaptinstallkuma.create_vault_extraction.block.AutomatableVaultBlock}.
- * Extraction is unavailable (inherited no-op from {@link AllArmInteractionPointTypes.DepositOnlyArmInteractionPoint}),
- * matching Create's own Funnel/Campfire/Respawn Anchor points. Insertion goes through
- * {@link #getHandler(ArmBlockEntity)}, the base class's own cached-capability accessor for the
- * generic {@code IItemHandler} case (the same one a hopper or funnel would see) — so a Trial/Ominous
- * Trial Key deposited by the Arm runs through exactly the same unlock logic as one inserted any other
- * way (see {@link AutomatableVaultBlockEntity#tryInsertKey} / capability path), no item-type
- * filtering needed here.
- */
 public class VaultArmInteractionPoint extends AllArmInteractionPointTypes.DepositOnlyArmInteractionPoint {
 
     public VaultArmInteractionPoint(ArmInteractionPointType type, Level level, BlockPos pos, BlockState state) {

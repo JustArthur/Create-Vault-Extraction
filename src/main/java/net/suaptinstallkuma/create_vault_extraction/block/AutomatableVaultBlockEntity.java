@@ -46,15 +46,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
     public static final int SLOTS = 12;
     private static final long UNLOCK_ANIMATION_TICKS = 40L;
 
-    /**
-     * A key stack (Trial Key / Ominous Trial Key) inserted into slot 0 — whether by hand or by a
-     * capability-based inserter like Create's Mechanical Arm — is intercepted and routed through the
-     * same unlock logic as {@link #tryInsertKey}, rather than being stored as generic inventory
-     * contents. Only slot 0 runs the check: {@link ItemHandlerHelper#insertItemStacked} (used by both
-     * the Arm and our own loot-insertion below) always probes slot 0 first, and the outcome for a key
-     * stack is all-or-nothing (never split across slots), so later slots must not re-run it — that
-     * would replay the accept/reject sound and unlock logic once per slot.
-     */
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -73,15 +64,12 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
     private long cooldownEndTick = 0L;
     private long animationEndTick = 0L;
 
-    // Mirrors vanilla VaultClientData / VaultBlockEntity.Client exactly (see class javadoc).
     private static final float ROTATION_SPEED = 10.0F;
     private static final float IDLE_PARTICLE_CHANCE = 0.5F;
     private static final float AMBIENT_SOUND_CHANCE = 0.02F;
     private static final int ACTIVATION_PARTICLE_COUNT = 20;
     private static final int DEACTIVATION_PARTICLE_COUNT = 20;
 
-    // Mirrors vanilla VaultConfig defaults (activationRange/deactivationRange) and
-    // VaultBlockEntity.Server's 20-tick proximity/display-item re-check cadence.
     private static final double ACTIVATION_RANGE = 4.0;
     private static final double DEACTIVATION_RANGE = 4.5;
     private static final long STATE_CHECK_INTERVAL_TICKS = 20L;
@@ -105,10 +93,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         return stack.is(Items.TRIAL_KEY) || stack.is(Items.OMINOUS_TRIAL_KEY);
     }
 
-    /**
-     * Click-to-unlock entry point (Deployer, player hand). Mutates the actual held stack in place,
-     * matching the original behavior, and delegates the shared logic to {@link #tryUnlock}.
-     */
     public ItemInteractionResult tryInsertKey(ItemStack stack, Player player, long gameTime) {
         if (level == null || level.isClientSide) {
             return ItemInteractionResult.SUCCESS;
@@ -129,12 +113,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         return ItemInteractionResult.SUCCESS;
     }
 
-    /**
-     * Capability-insert entry point (Create's Mechanical Arm, hoppers, or any other {@code IItemHandler}
-     * inserter) — same unlock logic as the click path, just without a {@link Player} for the loot
-     * table's luck/THIS_ENTITY context. Returns the IItemHandler-contract remainder: the whole stack
-     * back if rejected, or the stack minus one key if the vault unlocked.
-     */
     private ItemStack tryUnlockFromCapability(ItemStack stack, boolean simulate) {
         if (level == null || level.isClientSide || !(level instanceof ServerLevel)) {
             return stack;
@@ -142,11 +120,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         return tryUnlock(stack, null, level.getGameTime(), simulate);
     }
 
-    /**
-     * Shared unlock logic for both entry points above. Never mutates the passed-in {@code stack};
-     * returns a new stack representing what remains unconsumed (IItemHandler-style), which callers
-     * translate into their own semantics (click path copies the count back onto the live held stack).
-     */
     private ItemStack tryUnlock(ItemStack stack, @Nullable Player player, long gameTime, boolean simulate) {
         ServerLevel serverLevel = (ServerLevel) level;
 
@@ -212,19 +185,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         return lootTable.getRandomItems(lootParams.create(LootContextParamSets.VAULT));
     }
 
-    /**
-     * Mirrors {@code VaultBlockEntity.Server.tick}: while mid unlock-animation, only wait it out
-     * (then resolve into ACTIVE/INACTIVE depending on who's still nearby); otherwise re-check player
-     * proximity every {@link #STATE_CHECK_INTERVAL_TICKS} ticks (activation range while inactive,
-     * the wider deactivation range once active, exactly like vanilla's {@code VaultConfig}) and cycle
-     * the display item from the loot table while active. Reimplemented rather than inherited — see
-     * {@link AutomatableVaultBlock} javadoc for why {@code VaultBlockEntity} can't be subclassed here.
-     * <p>
-     * While on cooldown, proximity detection is fully short-circuited: the block is pinned to
-     * INACTIVE (no jaw animation, no activation sound, no display item) regardless of how close a
-     * player gets, since it isn't ready to be reused. Normal proximity behavior resumes the instant
-     * the cooldown ends.
-     */
     public static void serverTick(Level level, BlockPos pos, BlockState state, AutomatableVaultBlockEntity blockEntity) {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
@@ -269,13 +229,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         }
     }
 
-    /**
-     * Applies a STATE change and plays vanilla's dedicated activation/deactivation chime
-     * ({@code SoundEvents.VAULT_ACTIVATE} / {@code VAULT_DEACTIVATE}) — real vanilla SoundEvents
-     * registered for exactly this purpose, though vanilla's own {@code VaultState} enum never calls
-     * them (its INACTIVE<->ACTIVE transition is silent there, only a jaw-animation levelEvent).
-     * Default volume/pitch (1.0F/1.0F) since no vanilla call site exists to copy exact values from.
-     */
     private void transitionTo(ServerLevel level, BlockPos pos, BlockState state, VaultState newState) {
         level.setBlock(pos, state.setValue(AutomatableVaultBlock.STATE, newState), 3);
         if (newState == VaultState.ACTIVE) {
@@ -283,10 +236,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         } else if (newState == VaultState.INACTIVE) {
             level.playSound(null, pos, SoundEvents.VAULT_DEACTIVATE, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
-        // Every transition away from ACTIVE must drop the floating item immediately, in the same tick
-        // as the state change — relying on a later tick's proximity/cooldown branch to clear it left a
-        // gap (e.g. UNLOCKING resolving straight to INACTIVE never hit the "else" clear at all), which
-        // is why the item used to keep floating after using the vault or walking away.
         if (newState != VaultState.ACTIVE) {
             setDisplayItem(ItemStack.EMPTY);
         }
@@ -322,12 +271,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         }
     }
 
-    /**
-     * The item shown floating/rotating inside the cage. Unlike the loot actually stored in the
-     * inventory, this is a continuously re-rolled preview from the loot table while ACTIVE, exactly
-     * matching vanilla's {@code cycleDisplayItemFromLootTable} — a "possible reward" showcase, not a
-     * reflection of current inventory contents.
-     */
     public ItemStack getDisplayItem() {
         return displayItem;
     }
@@ -340,15 +283,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         return currentSpin;
     }
 
-    /**
-     * Mirrors {@code VaultBlockEntity.Client.tick} (rotation update, idle particles, ambient sound)
-     * and the activation/deactivation particle bursts vanilla fires on state transitions, using the
-     * exact same constants, particle types/positions and sound parameters as vanilla. Reimplemented
-     * rather than reused because that logic lives in package-private/private static methods on
-     * vanilla's vault classes with no extension point (see the connected discussion on why
-     * {@code VaultBlockEntity} itself cannot be subclassed here). The connected-player "beam"
-     * particles are intentionally omitted: this block has no per-player reward tracking to drive them.
-     */
     public static void clientTick(Level level, BlockPos pos, BlockState state, AutomatableVaultBlockEntity blockEntity) {
         blockEntity.previousSpin = blockEntity.currentSpin;
         blockEntity.currentSpin = Mth.wrapDegrees(blockEntity.currentSpin + ROTATION_SPEED);
@@ -363,20 +297,12 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
         }
         blockEntity.previousClientState = vaultState;
 
-        // Ambient black/grey smoke runs at all times, exactly like vanilla's idle vault — it is not
-        // an "active" indicator, so it is NOT gated on vaultState.
         RandomSource random = level.getRandom();
         if (random.nextFloat() <= IDLE_PARTICLE_CHANCE) {
             Vec3 particlePos = randomPosInsideCage(pos, random);
             level.addParticle(ParticleTypes.SMOKE, particlePos.x(), particlePos.y(), particlePos.z(), 0.0, 0.0, 0.0);
         }
 
-        // Everything else that signals "active" (colored flame, ambient sound, floating item) only
-        // ever runs while ACTIVE. Server-side, ACTIVE requires BOTH a nearby player AND being off
-        // cooldown (see serverTick) — cooldown forces INACTIVE regardless of proximity — so gating
-        // here on the synced vault_state, rather than on hasDisplayItem alone or trying to track
-        // cooldown client-side (cooldownEndTick isn't synced to the client), keeps the flame/item/sound
-        // off for the entire cooldown, not just while no display item happens to be set.
         if (vaultState != VaultState.ACTIVE) {
             return;
         }
@@ -452,9 +378,6 @@ public class AutomatableVaultBlockEntity extends BlockEntity {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
-        // Always write an explicit marker, even when displayItem is empty, so the client never has to
-        // infer "empty" from a missing key — that ambiguity is indistinguishable from "this update tag
-        // just doesn't carry display-item info" and made the clear-to-empty case fragile to sync with.
         tag.putBoolean("HasDisplayItem", !displayItem.isEmpty());
         if (!displayItem.isEmpty()) {
             tag.put("DisplayItem", displayItem.save(registries, new CompoundTag()));

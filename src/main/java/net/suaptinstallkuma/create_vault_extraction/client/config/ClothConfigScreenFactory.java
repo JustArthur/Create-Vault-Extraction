@@ -9,26 +9,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.suaptinstallkuma.create_vault_extraction.Config;
 
-/**
- * Builds the in-game config screen with Cloth Config. Every widget reads/writes directly through the
- * existing {@link Config} {@code ModConfigSpec} values — there is no separate Cloth-side config store,
- * so editing here and editing the .toml by hand stay perfectly interchangeable.
- * <p>
- * This class is only ever referenced (and therefore only ever classloaded) from
- * {@link net.suaptinstallkuma.create_vault_extraction.client.ClientSetup}, and only behind a check that
- * Cloth Config is actually installed — see that class for why it's safe to import Cloth Config types
- * here unconditionally despite Cloth Config being an optional runtime dependency.
- * <p>
- * Widgets call {@code ConfigValue#set}, which per its own javadoc only updates the in-memory value —
- * the actual disk write and the {@code ModConfigEvent.Reloading} that refreshes {@link Config}'s cached
- * fields both happen together, once, in {@link ConfigBuilder#setSavingRunnable} when the screen closes
- * with changes (calling {@link net.neoforged.neoforge.common.ModConfigSpec#save()} directly rather than
- * per-field, so a multi-field edit doesn't fire a reload per keystroke).
- * <p>
- * All labels/tooltips are {@link Component#translatable} keys resolved from
- * {@code assets/create_vault_extraction/lang/en_us.json} (prefix {@code config.create_vault_extraction.}) —
- * no hardcoded display text lives in this class.
- */
 public class ClothConfigScreenFactory implements IConfigScreenFactory {
 
     private static final String PREFIX = "config.create_vault_extraction.";
