@@ -54,23 +54,14 @@ public class VaultReplacementListener {
         ChunkPos chunkPos = chunk.getPos();
 
         if (chunk.getData(ModAttachments.VAULT_SCAN_COMPLETE)) {
-            LOGGER.debug("[VaultReplacement] Chunk {} in {} already scanned, skipping", chunkPos, level.dimension().location());
             return;
         }
 
-        LOGGER.debug("[VaultReplacement] Scanning chunk {} in {}", chunkPos, level.dimension().location());
-
         Structure trialChambers = level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(BuiltinStructures.TRIAL_CHAMBERS);
-        if (trialChambers == null) {
-            LOGGER.warn("[VaultReplacement] Could not resolve trial_chambers structure from registry");
-        } else {
+        if (trialChambers != null) {
             StructureStart start = findStructureStart(level, chunk, trialChambers);
             if (start != null && start.isValid()) {
-                LOGGER.info("[VaultReplacement] trial_chambers structure detected touching chunk {} (bounding box {})",
-                        chunkPos, start.getBoundingBox());
                 collectVaultsInChunk(level, chunkPos, start.getBoundingBox());
-            } else {
-                LOGGER.debug("[VaultReplacement] No trial_chambers structure found for chunk {}", chunkPos);
             }
         }
 
@@ -92,8 +83,6 @@ public class VaultReplacementListener {
             ChunkPos originPos = new ChunkPos(packedOriginPos);
             ChunkAccess originChunk = level.getChunk(originPos.x, originPos.z, ChunkStatus.STRUCTURE_STARTS, false);
             if (originChunk == null) {
-                LOGGER.warn("[VaultReplacement] Could not load origin chunk {} referenced by structure from chunk {}",
-                        originPos, chunk.getPos());
                 continue;
             }
             StructureStart originStart = originChunk.getAllStarts().get(structure);
@@ -124,12 +113,10 @@ public class VaultReplacementListener {
 
                     boolean ominous = state.getValue(net.minecraft.world.level.block.VaultBlock.OMINOUS);
                     if (ominous && !Config.replaceOminousVaults) {
-                        LOGGER.info("[VaultReplacement] Skipping ominous vault at {} (replaceOminousVaults=false)", cursor);
                         continue;
                     }
 
                     BlockPos queuedPos = cursor.immutable();
-                    LOGGER.info("[VaultReplacement] Queued vault at {} (ominous={}) for deferred replacement", queuedPos, ominous);
                     PENDING.add(new PendingReplacement(level, queuedPos));
                 }
             }
@@ -149,14 +136,11 @@ public class VaultReplacementListener {
 
             BlockState state = level.getBlockState(pos);
             if (!state.is(Blocks.VAULT)) {
-                LOGGER.warn("[VaultReplacement] Skipping deferred replacement at {} in {}: block is no longer minecraft:vault (now {})",
-                        pos, level.dimension().location(), state.getBlock());
                 continue;
             }
 
             boolean ominous = state.getValue(net.minecraft.world.level.block.VaultBlock.OMINOUS);
             if (ominous && !Config.replaceOminousVaults) {
-                LOGGER.info("[VaultReplacement] Skipping deferred ominous vault at {} (replaceOminousVaults=false)", pos);
                 continue;
             }
 
@@ -164,8 +148,6 @@ public class VaultReplacementListener {
                     .setValue(AutomatableVaultBlock.FACING, state.getValue(net.minecraft.world.level.block.VaultBlock.FACING))
                     .setValue(AutomatableVaultBlock.OMINOUS, ominous);
             level.setBlock(pos, replacement, 3);
-            LOGGER.info("[VaultReplacement] Replaced vault at {} in {} (ominous={}) with AutomatableVaultBlock",
-                    pos, level.dimension().location(), ominous);
         }
     }
 }

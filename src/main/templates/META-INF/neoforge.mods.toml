@@ -23,7 +23,6 @@ description = '''${mod_description}'''
 [[dependencies."${mod_id}"]]
 modId = "neoforge"
 type = "required"
-# reason="..."
 versionRange = "${neo_version_range}"
 ordering = "NONE"
 side = "BOTH"
@@ -38,7 +37,6 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "create"
 type = "required"
-#reason = "..."
 versionRange = "[6.0.10,)"
 ordering = "AFTER"
 side = "BOTH"
@@ -46,7 +44,6 @@ side = "BOTH"
 [[dependencies."${mod_id}"]]
 modId = "cloth_config"
 type = "optional"
-#reason = "..."
 versionRange = "[15.0.140,)"
 ordering = "AFTER"
 side = "CLIENT"
