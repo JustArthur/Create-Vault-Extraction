@@ -1,6 +1,11 @@
 {
   "block.create_vault_extraction.automatable_vault": "Coffre-fort",
 
+  "item.create_vault_extraction.key_base": "Base de clé",
+  "item.create_vault_extraction.trial_key_head": "Tête de clé d'épreuve",
+  "item.create_vault_extraction.inactive_trial_key": "Clé d'épreuve incomplète",
+  "item.create_vault_extraction.inactive_ominous_trial_key": "Clé d'épreuve funeste incomplète",
+
   "config.create_vault_extraction.title": "Create: Vault Extraction",
   "config.create_vault_extraction.category.vault": "Coffre-fort",
   "config.create_vault_extraction.category.worldgen": "Génération du monde",
@@ -17,5 +22,27 @@
   "config.create_vault_extraction.replace_ominous_vaults.tooltip": "Détermine si les coffres-forts funestes sont inclus dans le remplacement automatique lors de la génération du monde\n(nécessite l'option Remplacer les coffres-forts dans la génération du monde).",
 
   "config.create_vault_extraction.trial_spawner_break_speed_multiplier": "Multiplicateur de vitesse de minage",
-  "config.create_vault_extraction.trial_spawner_break_speed_multiplier.tooltip": "Multiplicateur appliqué à la vitesse de minage de minecraft:trial_spawner.\nN'affecte pas ce qu'il drop - il ne drop jamais rien, avec ou sans Toucher de soie.\n1.0 restaure le temps de minage vanilla."
+  "config.create_vault_extraction.trial_spawner_break_speed_multiplier.tooltip": "Multiplicateur appliqué à la vitesse de minage de minecraft:trial_spawner.\nN'affecte pas ce qu'il drop - il ne drop jamais rien, avec ou sans Toucher de soie.\n1.0 restaure le temps de minage vanilla.",
+
+  "config.create_vault_extraction.category.maintenance": "Maintenance",
+  "config.create_vault_extraction.downgrade_button": "Rétrograder les coffres-forts automatisés",
+  "config.create_vault_extraction.downgrade_button.action": "Rétrograder vers vanilla",
+  "config.create_vault_extraction.downgrade_button.tooltip": "Convertit tous les coffres-forts automatisés des chunks actuellement chargés en coffres-forts vanilla.\nCette action est irréversible, et tout butin non récupéré à l'intérieur sera perdu. Seuls les chunks chargés sont traités.",
+  "config.create_vault_extraction.downgrade_button.disabled_tooltip": "Rejoignez un monde en tant qu'opérateur pour utiliser cette fonctionnalité.",
+  "config.create_vault_extraction.downgrade_button.requested": "Rétrogradation demandée - consultez le chat pour le résultat.",
+  "config.create_vault_extraction.downgrade_confirm.title": "§4Rétrograder les coffres-forts automatisés ?§r",
+  "config.create_vault_extraction.downgrade_confirm.message": "Convertit tous les coffres-forts automatisés des chunks actuellement chargés en coffres-forts vanilla.\nCette action est irréversible, et tout butin non récupéré à l'intérieur sera perdu. Seuls les chunks chargés sont traités.",
+
+  "command.create_vault_extraction.downgrade.confirm_prompt": "Cette action convertira tous les coffres-forts automatisés des chunks chargés en coffres-forts vanilla et est irréversible. Tout butin non récupéré à l'intérieur sera perdu. Seuls les chunks actuellement chargés sont traités - explorez le reste du monde au préalable pour une conversion complète. Exécutez '/create_vault_extraction downgrade confirm' pour continuer.",
+  "command.create_vault_extraction.downgrade.result": "%s coffre(s)-fort(s) automatisé(s) reconverti(s) en vanilla.",
+  "command.create_vault_extraction.downgrade.loot_warning": "%s d'entre eux contenaient encore du butin non récupéré, qui a été perdu - consultez les logs pour connaître leur position.",
+
+  "create_vault_extraction.ponder.vault_arm.header": "Automatiser les coffres-forts des chambres des épreuves avec un bras mécanique",
+  "create_vault_extraction.ponder.vault_arm.text_1": "Faites un clic droit sur le coffre-fort en tenant le bras pour le désigner comme cible",
+  "create_vault_extraction.ponder.vault_arm.text_2": "Répétez la même étape pour le dépôt",
+  "create_vault_extraction.ponder.vault_arm.text_3": "Une fois les deux cibles définies, placez le bras pour compléter la connexion",
+
+  "create_vault_extraction.ponder.vault_deployer.header": "Automatiser les coffres-forts des chambres des épreuves avec un déployeur",
+  "create_vault_extraction.ponder.vault_deployer.text_1": "Muni d'une clé d'épreuve à tenir, il interagit pour déverrouiller le coffre-fort",
+  "create_vault_extraction.ponder.vault_deployer.text_2": "Une chute placée en dessous extrait ensuite le butin vers le bas"
 }

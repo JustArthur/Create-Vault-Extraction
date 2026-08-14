@@ -24,6 +24,19 @@
   "config.create_vault_extraction.trial_spawner_break_speed_multiplier": "Break Speed Multiplier",
   "config.create_vault_extraction.trial_spawner_break_speed_multiplier.tooltip": "Multiplier applied to how fast minecraft:trial_spawner can be mined.\nDoes not affect what it drops - it never drops anything, with or without Silk Touch.\n1.0 restores vanilla mining time.",
 
+  "config.create_vault_extraction.category.maintenance": "Maintenance",
+  "config.create_vault_extraction.downgrade_button": "Downgrade Automated Vaults",
+  "config.create_vault_extraction.downgrade_button.action": "Downgrade to Vanilla",
+  "config.create_vault_extraction.downgrade_button.tooltip": "This will convert every automated Vault in the currently loaded chunks back into a vanilla Vault.\nThis cannot be undone, and any unretrieved loot inside will be lost. Only loaded chunks are processed.",
+  "config.create_vault_extraction.downgrade_button.disabled_tooltip": "Join a world as an operator to use this.",
+  "config.create_vault_extraction.downgrade_button.requested": "Downgrade requested - check chat for the result.",
+  "config.create_vault_extraction.downgrade_confirm.title": "§4Downgrade Automated Vaults ?§r",
+  "config.create_vault_extraction.downgrade_confirm.message": "This will convert every automated Vault in the currently loaded chunks back into a vanilla Vault.\nThis cannot be undone, and any unretrieved loot inside will be lost. Only loaded chunks are processed.",
+
+  "command.create_vault_extraction.downgrade.confirm_prompt": "This will convert all automated Vaults in loaded chunks back to vanilla Vaults and cannot be undone. Any unretrieved loot inside will be lost. Only currently loaded chunks are processed - explore the rest of the world first for a full conversion. Run '/create_vault_extraction downgrade confirm' to proceed.",
+  "command.create_vault_extraction.downgrade.result": "Converted %s automated Vault(s) back to vanilla.",
+  "command.create_vault_extraction.downgrade.loot_warning": "%s of them still contained unretrieved loot, which was lost - see the log for their positions.",
+
   "create_vault_extraction.ponder.vault_arm.header": "Automating Trial Chamber Vaults with a Mechanical Arms",
   "create_vault_extraction.ponder.vault_arm.text_1": "Right-click the Vault while holding the Arm to assign it as a target",
   "create_vault_extraction.ponder.vault_arm.text_2": "Repeat the same step for the Depot",
