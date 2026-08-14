@@ -22,5 +22,14 @@
   "config.create_vault_extraction.replace_ominous_vaults.tooltip": "Whether ominous vaults are included in the automatic worldgen replacement\n(requires Replace Vaults In Worldgen).",
 
   "config.create_vault_extraction.trial_spawner_break_speed_multiplier": "Break Speed Multiplier",
-  "config.create_vault_extraction.trial_spawner_break_speed_multiplier.tooltip": "Multiplier applied to how fast minecraft:trial_spawner can be mined.\nDoes not affect what it drops - it never drops anything, with or without Silk Touch.\n1.0 restores vanilla mining time."
+  "config.create_vault_extraction.trial_spawner_break_speed_multiplier.tooltip": "Multiplier applied to how fast minecraft:trial_spawner can be mined.\nDoes not affect what it drops - it never drops anything, with or without Silk Touch.\n1.0 restores vanilla mining time.",
+
+  "create_vault_extraction.ponder.vault_arm.header": "Automating Trial Chamber Vaults with a Mechanical Arms",
+  "create_vault_extraction.ponder.vault_arm.text_1": "Right-click the Vault while holding the Arm to assign it as a target",
+  "create_vault_extraction.ponder.vault_arm.text_2": "Repeat the same step for the Depot",
+  "create_vault_extraction.ponder.vault_arm.text_3": "With both targets set, place the Arm to complete the connection",
+
+  "create_vault_extraction.ponder.vault_deployer.header": "Automating Trial Chamber Vaults with a Deployer",
+  "create_vault_extraction.ponder.vault_deployer.text_1": "Given a Trial Key to hold, it reaches forward to unlock the Vault",
+  "create_vault_extraction.ponder.vault_deployer.text_2": "A Chute placed beneath then extracts the loot downward"
 }
